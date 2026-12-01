@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-light: #FFFFFF;
+  --color-brand-medium: #44e3ff;
+  --color-brand-blue: #4285f4;
+  --color-brand-teal: #44e3ff;
+  --color-brand-olive: #131314;
+
+  --color-brand-bg: #1e1e21;
+  --color-surface: #2b2b2f;
+  --color-card: #2b2b2f;
+  --color-card-alt: #44e3ff05;
+  --color-line: #ffffff15;
+  --color-line-light: #ffffff08;
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+  }
+}
+
+html, body {
+  background-color: var(--color-brand-bg);
+  /* overflow-x: hidden removed to prevent premature clipping of zoomed container */
+}
+
+#root {
+  /* overflow-x: hidden removed */
+}
+
+.toacs-select {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #40E0D0; /* brand-teal */
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 8px 16px;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.toacs-select:hover {
+  border-color: #40E0D0;
+}
+.toacs-select option {
+  background-color: #0A0A0A;
+  color: white;
+}
+
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #44e3ff20;
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #44e3ff40;
+  }
+}
+
+.markdown-body {
+  @apply text-slate-300 leading-relaxed;
+}

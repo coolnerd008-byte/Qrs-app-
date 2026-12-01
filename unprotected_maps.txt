@@ -1,0 +1,43 @@
+609:          {navModules.map((module) => (
+634:                    {module.items.map((item) => (
+1043:      {data.map((d, i) => (
+1124:               ].map((feature, i) => (
+1226:                                 {CLUSTERS.map((cluster) => {
+1577:          {['LIVE', 'UPCOMING', 'ARCHIVED'].map((status) => (
+1594:                 {CONFERENCES.map((conf) => (
+1660:                   {currentUpdates.map((update, idx) => (
+1761:    ...latestTrials.map(t => ({ title: t.name, type: "TRIAL", date: t.year.toString(), summary: t.implications, full: t.executiveSummary || t.objective, results: t.results, icon: Zap })),
+1762:    ...latestDeltas.map(d => ({ title: d.title, type: "GUIDELINE", date: "2023/24", summary: d.clinicalImpact, full: d.newVersion, icon: FileText, changes: d.keyChanges }))
+1778:        {items.map((item, i) => (
+1994:                {CLUSTERS.map(c => (
+2022:                  {[1, 2, 3, 4].map(m => (
+2092:                 {questions.map((q, i) => (
+2627:      const mapped = cases.map(c => ({
+2763:           {['ECG', 'ECHO', 'EP', 'CATH', 'MR', 'CT', 'ETT', 'MPI'].map(cat => (
+3031:                {casesInCat.map((c, idx) => (
+3077:          {quiz.options.map((opt, i) => {
+3131:    if (mode === 'TRIALS') return Array.from(new Set(LANDMARK_TRIALS.map(t => t.category)));
+3132:    if (mode === 'DELTAS') return Array.from(new Set(GUIDELINE_DELTAS.map(d => d.category)));
+3133:    if (mode === 'ACADEMIA') return CLUSTERS.map(c => c.id);
+3134:    return Array.from(new Set(CLINICAL_REFERENCES.map(r => r.category)));
+3300:              {d.keyChanges.map((change, i) => (
+3368:            {topics.map(t => {
+3377:        {mode === 'TRIALS' && trials.map(t => (
+3403:        {mode === 'DELTAS' && deltas.map(d => (
+3429:        {mode === 'REFERENCES' && references.map((r: ClinicalReference) => (
+3457:        {mode === 'ACADEMIA' && academia.map((p: AcademiaPathway) => (
+3657:      const history = messages.map(m => `${m.role === 'user' ? 'Resident' : 'Consultant'}: ${m.content}`).join('\n');
+3694:                {CLUSTERS.map(c => (
+3750:                {filteredScenarios.map(s => <option key={s.id} value={s.id} className="bg-brand-bg text-white">{s.title}</option>)}
+3794:            {messages.map((msg, i) => (
+3872:                ].map((stat, i) => (
+3897:                   ].map((d, i) => (
+3948:                ].map(item => (
+3969:                ).map((kw) => (
+3999:            {ideas.map((idea, idx) => (
+4059:                                 ].map((dObj, didx) => (
+4194:               {MOCK_SIMULATIONS.map(sim => (
+4202:              {filteredSims.slice(0, 50).map((sim: any) => (
+4357:                      {[1,2,3].map(i => <div key={i} className="w-1 h-1 bg-rose-500 animate-ping" style={{ animationDelay: `${i*200}ms` }} />)}
+4411:                     {history.slice().reverse().map((h, i) => (
+4469:                  {TOACS_SCENARIOS.map((s, i) => <option key={s.id} value={i} className="bg-brand-bg text-white">{s.title}</option>)}

@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "CommunityCase": {
+      "title": "CommunityCase",
+      "description": "A user-submitted case scenario",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "visitorId": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "type": { "type": "string" }
+      }
+    },
+    "RespiratoryCase": {
+      "title": "RespiratoryCase",
+      "description": "Respiratory mannequin configuration",
+      "type": "object",
+      "properties": {}
+    },
+    "MannequinCase": {
+      "title": "MannequinCase",
+      "description": "Interactive mannequin configuration",
+      "type": "object",
+      "properties": {}
+    },
+    "CuratedImage": {
+      "title": "CuratedImage",
+      "description": "Image repository item",
+      "type": "object",
+      "properties": {}
+    },
+    "Content": {
+      "title": "Content",
+      "description": "Editable page content",
+      "type": "object",
+      "properties": {}
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global settings",
+      "type": "object",
+      "properties": {}
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "User learning progress",
+      "type": "object",
+      "properties": {}
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User saved items",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string" },
+        "title": { "type": "string" }
+      },
+      "required": ["userId", "itemId", "itemType", "title"]
+    },
+    "ClinicalAsset": {
+      "title": "ClinicalAsset",
+      "description": "Assets for clinical scenarios",
+      "type": "object",
+      "properties": {}
+    },
+    "UsageTracking": {
+      "title": "UsageTracking",
+      "description": "User limits per week",
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "firestore": {
+    "/communityCases/{caseId}": {
+      "schema": { "$ref": "#/entities/CommunityCase" },
+      "description": "User submitted cases"
+    },
+    "/respiratoryCases/{caseId}": {
+      "schema": { "$ref": "#/entities/RespiratoryCase" },
+      "description": "Respiratory case scenarios"
+    },
+    "/mannequinCases/{caseId}": {
+      "schema": { "$ref": "#/entities/MannequinCase" },
+      "description": "Interactive mannequin cases"
+    },
+    "/curatedImages/{imageId}": {
+      "schema": { "$ref": "#/entities/CuratedImage" },
+      "description": "Curated image uploads"
+    },
+    "/content/{pageId}": {
+      "schema": { "$ref": "#/entities/Content" },
+      "description": "Site page content"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Global application settings"
+    },
+    "/userProgress/{visitorId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "User progress indexed by UID"
+    },
+    "/clinicalAssets/{questionId}": {
+      "schema": { "$ref": "#/entities/ClinicalAsset" },
+      "description": "Clinical questions and answers"
+    },
+    "/usage_tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/UsageTracking" },
+      "description": "Weekly usage data"
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User bookmarks"
+    },
+    "/_connection_test_/{testId}": {
+       "schema": { "type": "object", "properties": {} },
+       "description": "Connection test collection"
+    }
+  }
+}

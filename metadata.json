@@ -1,0 +1,11 @@
+{
+  "name": "QrS Quiescent Rhythm Spectra",
+  "description": "Real-time Cardiac Imaging and Monitoring Lab for residents and physicians. Optimized for cost-efficiency with manual AI triggers, providing diagnostic findings, clinical reasoning, and board-standard q-banks.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

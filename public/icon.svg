@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Background Radial Gradient for Depth -->
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#122A2C"/>
+      <stop offset="60%" stop-color="#0E1214"/>
+      <stop offset="100%" stop-color="#090B0D"/>
+    </radialGradient>
+    
+    <!-- Vivid Futuristic Gradient for Branding -->
+    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" />
+      <stop offset="60%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+    <!-- Glassmorphic Grid Blur -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base App Canvas -->
+  <rect width="512" height="512" rx="128" fill="url(#bg-glow)"/>
+
+  <!-- High-Tech Inner Cyber Ring border -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="url(#brand-grad)" stroke-width="3" stroke-opacity="0.15"/>
+  
+  <!-- Stylized Branding typography -->
+  <text x="256" y="240" font-family="'Space Grotesk', 'Inter', system-ui, sans-serif" font-weight="900" font-style="italic" font-size="110" fill="url(#brand-grad)" text-anchor="middle" letter-spacing="4" filter="url(#glow)">QrS</text>
+
+  <!-- ECG Trace Underlay Glow -->
+  <path d="M 60,340 H 170 L 185,315 L 200,340 H 225 L 235,365 L 250,165 L 270,420 L 285,340 H 315 L 335,290 L 355,340 H 452" 
+        fill="none" 
+        stroke="#00E5FF" 
+        stroke-width="20" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        stroke-opacity="0.15" 
+        filter="url(#glow)"/>
+
+  <!-- Precise ECG Sharp Neon Trace -->
+  <path d="M 60,340 H 170 L 185,315 L 200,340 H 225 L 235,365 L 250,165 L 270,420 L 285,340 H 315 L 335,290 L 355,340 H 452" 
+        fill="none" 
+        stroke="url(#brand-grad)" 
+        stroke-width="8" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+
+  <!-- Tech-Label Subtitle representing the complete medical suite -->
+  <text x="256" y="468" font-family="'JetBrains Mono', 'Fira Code', monospace" font-weight="800" font-size="13" fill="#64748B" text-anchor="middle" letter-spacing="7" opacity="0.8">QUIESCENT RHYTHM SPECTRA</text>
+</svg>

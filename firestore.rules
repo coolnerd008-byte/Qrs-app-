@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    match /_connection_test_/{testId} {
+      allow read: if isValidId(testId);
+      allow write: if false;
+    }
+
+    match /communityCases/{caseId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+
+    match /respiratoryCases/{caseId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /mannequinCases/{caseId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /appData/{docId} {
+      allow read, write: if true;
+    }
+
+    match /curatedImages/{imageId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /content/{pageId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /userProgress/{visitorId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /clinicalAssets/{questionId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /usage_tracking/{trackingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /bookmarks/{bookmarkId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}
